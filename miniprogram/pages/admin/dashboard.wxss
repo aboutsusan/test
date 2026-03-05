@@ -1,0 +1,156 @@
+/* pages/admin/dashboard.wxss */
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding-top: 20rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  display: block;
+  color: #FFD700;
+}
+
+/* 日期筛选 */
+.date-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25rpx;
+  margin-bottom: 30rpx;
+}
+
+.date-picker {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.date-label {
+  font-size: 22rpx;
+  color: #9B7EBD;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.date-value {
+  font-size: 26rpx;
+  color: #FFD700;
+  display: block;
+}
+
+.date-separator {
+  font-size: 30rpx;
+  color: #9B7EBD;
+  margin: 0 20rpx;
+}
+
+/* 统计数据 */
+.stats-section {
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  color: #FFD700;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 25rpx;
+}
+
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.chart-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 15rpx;
+}
+
+.bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bar {
+  width: 80%;
+  background: linear-gradient(180deg, #6B4C9A, #9B7EBD);
+  border-radius: 8rpx 8rpx 0 0;
+  min-height: 20rpx;
+  transition: height 0.3s ease;
+}
+
+.bar-label {
+  font-size: 20rpx;
+  color: #9B7EBD;
+  margin-top: 10rpx;
+  display: block;
+  text-align: center;
+}
+
+.bar-value {
+  font-size: 22rpx;
+  color: #FFD700;
+  margin-top: 5rpx;
+  display: block;
+}
+
+/* 模块统计 */
+.module-stats {
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.module-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1px solid rgba(155, 126, 189, 0.3);
+}
+
+.module-item:last-child {
+  border-bottom: none;
+}
+
+.module-name {
+  font-size: 28rpx;
+  color: #FFD700;
+}
+
+.module-count {
+  font-size: 32rpx;
+  color: #FFD700;
+  font-weight: bold;
+}
+
+/* 空状态 */
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #9B7EBD;
+  display: block;
+}
+
+/* 按钮 */
+.btn-back {
+  width: 100%;
+  margin-top: 20rpx;
+}

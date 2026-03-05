@@ -1,0 +1,46 @@
+<!--pages/tarot/card-draw.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">🎴 抽牌</text>
+    <text class="subtitle">{{spreadName}} - 请抽取 {{cardCount}} 张牌</text>
+  </view>
+
+  <!-- 已抽卡片 -->
+  <view class="drawn-cards" wx:if="{{drawnCards.length > 0}}">
+    <text class="drawn-count">已抽: {{drawnCards.length}}/{{cardCount}}</text>
+    <scroll-view class="drawn-scroll" scroll-x="true">
+      <view class="drawn-card-item" wx:for="{{drawnCards}}" wx:key="index">
+        <view class="card-back">
+          <text class="card-symbol">✧</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 卡牌池 -->
+  <view class="card-pool">
+    <view
+      class="pool-card"
+      wx:for="{{availableCards}}"
+      wx:key="id"
+      style="left: {{item.x}}rpx; top: {{item.y}}rpx; transform: rotate({{item.rotation}}deg); z-index: {{item.zIndex}};"
+      bindtap="drawCard"
+      data-index="{{index}}"
+    >
+      <view class="card-face">
+        <text class="card-pattern">✦</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tips">
+    <text class="tip-text" wx:if="{{drawnCards.length === 0}}">✨ 请凭直觉点击卡牌</text>
+    <text class="tip-text" wx:else>请继续抽取剩余的牌</text>
+  </view>
+
+  <!-- 重置按钮 -->
+  <button class="btn-reset btn-secondary" bindtap="resetDraw" wx:if="{{drawnCards.length > 0}}">
+    重新抽牌
+  </button>
+</view>

@@ -1,0 +1,91 @@
+<!--pages/admin/manual-requests.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">👥 人工咨询</text>
+  </view>
+
+  <!-- 状态筛选 -->
+  <view class="filter-tabs">
+    <view
+      class="filter-tab {{activeFilter === 'all' ? 'active' : ''}}"
+      bindtap="filterByStatus"
+      data-status="all"
+    >
+      全部 ({{counts.all}})
+    </view>
+    <view
+      class="filter-tab {{activeFilter === 'pending' ? 'active' : ''}}"
+      bindtap="filterByStatus"
+      data-status="pending"
+    >
+      待处理 ({{counts.pending}})
+    </view>
+    <view
+      class="filter-tab {{activeFilter === 'processing' ? 'active' : ''}}"
+      bindtap="filterByStatus"
+      data-status="processing"
+    >
+      处理中 ({{counts.processing}})
+    </view>
+    <view
+      class="filter-tab {{activeFilter === 'completed' ? 'active' : ''}}"
+      bindtap="filterByStatus"
+      data-status="completed"
+    >
+      已完成 ({{counts.completed}})
+    </view>
+  </view>
+
+  <!-- 请求列表 -->
+  <view class="requests-list">
+    <view class="request-item card" wx:for="{{requests}}" wx:key="_id">
+      <view class="request-header">
+        <text class="request-status status-{{item.status}}">{{statusMap[item.status]}}</text>
+        <text class="request-date">{{item.createTime}}</text>
+      </view>
+      <text class="request-question">{{item.question}}</text>
+      <view class="request-info">
+        <text class="info-item" wx:if="{{item.background}}">背景：{{item.background}}</text>
+        <text class="info-item">日期：{{item.preferredDate}}</text>
+        <text class="info-item">微信：{{item.wechatId}}</text>
+      </view>
+      <view class="request-actions">
+        <button
+          class="btn-action btn-secondary"
+          wx:if="{{item.status === 'pending'}}"
+          bindtap="updateStatus"
+          data-id="{{item._id}}"
+          data-status="processing"
+        >
+          开始处理
+        </button>
+        <button
+          class="btn-action btn-secondary"
+          wx:if="{{item.status === 'processing'}}"
+          bindtap="updateStatus"
+          data-id="{{item._id}}"
+          data-status="completed"
+        >
+          标记完成
+        </button>
+        <button
+          class="btn-action btn-secondary"
+          bindtap="contactUser"
+          data-wechat="{{item.wechatId}}"
+        >
+          联系用户
+        </button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-tip" wx:if="{{requests.length === 0 && !loading}}">
+      <text class="empty-text">暂无{{activeFilter === 'all' ? '' : filterNames[activeFilter]}}记录</text>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <button class="btn-back btn-secondary" bindtap="goBack">
+    返回
+  </button>
+</view>

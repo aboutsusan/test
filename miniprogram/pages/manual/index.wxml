@@ -1,0 +1,92 @@
+<!--pages/manual/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">👤 人工占卜</text>
+    <text class="subtitle">专业塔罗师一对一服务</text>
+  </view>
+
+  <!-- 服务介绍 -->
+  <view class="intro-card card">
+    <text class="intro-title">✨ 服务介绍</text>
+    <text class="intro-text">我们的专业塔罗师将为您提供深度的个性化解读，帮助您更好地理解牌面的含义，获得更有价值的指导。</text>
+    <view class="service-tags">
+      <view class="service-tag">专业解读</view>
+      <view class="service-tag">深度分析</view>
+      <view class="service-tag">个性定制</view>
+    </view>
+  </view>
+
+  <!-- 咨询表单 -->
+  <view class="form-card card">
+    <text class="form-title">📝 预约咨询</text>
+
+    <!-- 问题 -->
+    <view class="form-item">
+      <text class="form-label">咨询问题 *</text>
+      <textarea
+        class="form-textarea"
+        placeholder="请详细描述您想咨询的问题..."
+        value="{{form.question}}"
+        bindinput="onInputChange"
+        data-field="question"
+        maxlength="300"
+        show-confirm-bar="{{false}}"
+      ></textarea>
+      <view class="char-count">{{form.question.length}}/300</view>
+    </view>
+
+    <!-- 背景 -->
+    <view class="form-item">
+      <text class="form-label">补充背景</text>
+      <textarea
+        class="form-textarea small"
+        placeholder="可以补充一些背景信息（可选）"
+        value="{{form.background}}"
+        bindinput="onInputChange"
+        data-field="background"
+        maxlength="200"
+        show-confirm-bar="{{false}}"
+      ></textarea>
+    </view>
+
+    <!-- 方便日期 -->
+    <view class="form-item">
+      <text class="form-label">方便日期 *</text>
+      <picker mode="date" start="{{today}}" value="{{form.preferredDate}}" bindchange="onDateChange">
+        <view class="picker-value">
+          {{form.preferredDate || '请选择日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 微信号 -->
+    <view class="form-item">
+      <text class="form-label">微信号 *</text>
+      <input
+        class="form-input"
+        placeholder="请输入您的微信号"
+        value="{{form.wechatId}}"
+        bindinput="onInputChange"
+        data-field="wechatId"
+      />
+    </view>
+  </view>
+
+  <!-- 温馨提示 -->
+  <view class="tips-card card">
+    <text class="tips-title">💡 温馨提示</text>
+    <text class="tips-text">• 咨询时间通常在工作日的非工作时间</text>
+    <text class="tips-text">• 请提前1-2天预约，以便安排时间</text>
+    <text class="tips-text">• 我们将在24小时内回复您</text>
+  </view>
+
+  <!-- 提交按钮 -->
+  <button class="btn-submit btn-primary" bindtap="handleSubmit" disabled="{{submitting}}">
+    {{submitting ? '提交中...' : '提交预约'}}
+  </button>
+
+  <!-- 历史记录 -->
+  <button class="btn-history btn-secondary" bindtap="goToHistory" wx:if="{{hasRequests}}">
+    查看历史咨询
+  </button>
+</view>

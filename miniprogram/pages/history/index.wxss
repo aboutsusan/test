@@ -1,0 +1,229 @@
+/* pages/history/index.wxss */
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding-top: 30rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20rpx;
+  text-shadow: 0 0 30rpx rgba(255, 215, 0, 0.6);
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #9B7EBD;
+  display: block;
+}
+
+/* Tab切换 */
+.tabs {
+  display: flex;
+  background: rgba(107, 76, 154, 0.3);
+  border-radius: 15rpx;
+  padding: 8rpx;
+  margin-bottom: 30rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  background: rgba(255, 215, 0, 0.2);
+}
+
+.tab-text {
+  font-size: 26rpx;
+  color: #9B7EBD;
+}
+
+.tab-item.active .tab-text {
+  color: #FFD700;
+  font-weight: bold;
+}
+
+/* 记录列表 */
+.records-list {
+  margin-bottom: 30rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  display: block;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #9B7EBD;
+  display: block;
+}
+
+/* 记录项 */
+.record-item {
+  padding: 25rpx;
+  margin-bottom: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.record-item:active {
+  transform: scale(0.98);
+  opacity: 0.8;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.record-type {
+  font-size: 26rpx;
+  color: #FFD700;
+  font-weight: bold;
+}
+
+.record-date {
+  font-size: 22rpx;
+  color: #9B7EBD;
+}
+
+.record-status {
+  font-size: 22rpx;
+  padding: 5rpx 15rpx;
+  border-radius: 10rpx;
+}
+
+.status-pending {
+  background: rgba(255, 193, 7, 0.2);
+  color: #FFC107;
+}
+
+.status-processing {
+  background: rgba(33, 150, 243, 0.2);
+  color: #2196F3;
+}
+
+.status-completed {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4CAF50;
+}
+
+.record-question {
+  font-size: 28rpx;
+  color: #FFD700;
+  line-height: 1.5;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+/* 卡牌预览 */
+.record-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 15rpx;
+}
+
+.mini-card {
+  background: rgba(107, 76, 154, 0.3);
+  padding: 10rpx 15rpx;
+  border-radius: 8rpx;
+  border: 1px solid rgba(155, 126, 189, 0.3);
+}
+
+.mini-card-name {
+  font-size: 22rpx;
+  color: #FFD700;
+}
+
+/* 运势概览 */
+.fortune-summary {
+  display: flex;
+  gap: 30rpx;
+  margin-bottom: 15rpx;
+}
+
+.fortune-star {
+  flex: 1;
+}
+
+.star-label {
+  font-size: 22rpx;
+  color: #9B7EBD;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.stars {
+  display: flex;
+  gap: 5rpx;
+}
+
+.star {
+  font-size: 24rpx;
+  color: rgba(255, 215, 0, 0.2);
+}
+
+.star.active {
+  color: #FFD700;
+}
+
+/* 寄语预览 */
+.quote-preview {
+  font-size: 24rpx;
+  color: #9B7EBD;
+  display: block;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* 元数据 */
+.record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  margin-top: 15rpx;
+}
+
+.meta-item {
+  font-size: 22rpx;
+  color: #9B7EBD;
+  background: rgba(107, 76, 154, 0.3);
+  padding: 8rpx 15rpx;
+  border-radius: 10rpx;
+}
+
+/* 加载提示 */
+.loading-tip {
+  text-align: center;
+  padding: 40rpx;
+  color: #9B7EBD;
+  font-size: 26rpx;
+}
+
+/* 按钮 */
+.btn-home {
+  width: 100%;
+  margin-top: 20rpx;
+}

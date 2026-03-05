@@ -1,0 +1,71 @@
+<!--pages/admin/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">🔧 管理后台</text>
+    <text class="subtitle">清晨塔罗运营管理</text>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="dashboard card">
+    <text class="dashboard-title">📊 数据概览</text>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{overview.pv || 0}}</text>
+        <text class="stat-label">访问次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{overview.uv || 0}}</text>
+        <text class="stat-label">访问人数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{overview.tarotCount || 0}}</text>
+        <text class="stat-label">塔罗占卜</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{overview.dailyCount || 0}}</text>
+        <text class="stat-label">运势预测</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list">
+    <view class="menu-item card" bindtap="goToDashboard">
+      <view class="menu-icon">📈</view>
+      <view class="menu-info">
+        <text class="menu-title">数据统计</text>
+        <text class="menu-desc">查看详细的数据分析</text>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view class="menu-item card" bindtap="goToRecords">
+      <view class="menu-icon">🔮</view>
+      <view class="menu-info">
+        <text class="menu-title">占卜记录</text>
+        <text class="menu-desc">查看用户塔罗占卜记录</text>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view class="menu-item card" bindtap="goToManualRequests">
+      <view class="menu-icon">👥</view>
+      <view class="menu-info">
+        <text class="menu-title">人工咨询</text>
+        <text class="menu-desc">管理用户人工占卜请求</text>
+      </view>
+      <view class="menu-badge" wx:if="{{pendingCount > 0}}">{{pendingCount}}</view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <button class="btn-logout btn-secondary" bindtap="logout">
+    退出管理后台
+  </button>
+
+  <!-- 返回首页 -->
+  <button class="btn-home btn-primary" bindtap="goHome">
+    返回首页
+  </button>
+</view>

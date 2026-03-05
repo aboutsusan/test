@@ -1,0 +1,127 @@
+/* pages/tarot/spread-select.wxss */
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding-top: 30rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20rpx;
+  text-shadow: 0 0 30rpx rgba(255, 215, 0, 0.6);
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #9B7EBD;
+  display: block;
+}
+
+/* 问题预览 */
+.question-preview {
+  padding: 25rpx;
+  margin-bottom: 30rpx;
+  background: rgba(107, 76, 154, 0.4);
+}
+
+.question-label {
+  font-size: 24rpx;
+  color: #9B7EBD;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.question-text {
+  font-size: 28rpx;
+  color: #FFD700;
+  line-height: 1.6;
+  display: block;
+}
+
+/* 牌阵列表 */
+.spread-list {
+  margin-bottom: 40rpx;
+}
+
+.spread-item {
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.spread-item.active {
+  border-color: #FFD700;
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.spread-item:active {
+  transform: scale(0.98);
+  opacity: 0.8;
+}
+
+.spread-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15rpx;
+}
+
+.spread-name {
+  font-size: 34rpx;
+  color: #FFD700;
+  font-weight: bold;
+}
+
+.spread-card-count {
+  background: rgba(255, 215, 0, 0.2);
+  color: #FFD700;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.spread-desc {
+  font-size: 26rpx;
+  color: #9B7EBD;
+  display: block;
+  margin-bottom: 15rpx;
+  line-height: 1.5;
+}
+
+.spread-positions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.position-tag {
+  background: rgba(107, 76, 154, 0.5);
+  color: #FFD700;
+  padding: 8rpx 15rpx;
+  border-radius: 10rpx;
+  font-size: 22rpx;
+}
+
+.spread-check {
+  position: absolute;
+  top: 30rpx;
+  right: 30rpx;
+  font-size: 40rpx;
+  color: #FFD700;
+  font-weight: bold;
+}
+
+/* 按钮 */
+.btn-start {
+  width: 100%;
+  margin-top: 20rpx;
+}

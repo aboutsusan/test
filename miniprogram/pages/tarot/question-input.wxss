@@ -1,0 +1,123 @@
+/* pages/tarot/question-input.wxss */
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding-top: 30rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20rpx;
+  text-shadow: 0 0 30rpx rgba(255, 215, 0, 0.6);
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #9B7EBD;
+  display: block;
+}
+
+/* 问题输入 */
+.question-section {
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #FFD700;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.question-input {
+  background: rgba(107, 76, 154, 0.3);
+  border: 1px solid rgba(155, 126, 189, 0.5);
+  border-radius: 10rpx;
+  padding: 25rpx;
+  color: #FFD700;
+  font-size: 28rpx;
+  min-height: 200rpx;
+  line-height: 1.6;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 24rpx;
+  color: #9B7EBD;
+  margin-top: 15rpx;
+}
+
+/* 建议问题 */
+.suggestions {
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.suggestions-title {
+  font-size: 28rpx;
+  color: #FFD700;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.suggestion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.suggestion-item {
+  background: rgba(107, 76, 154, 0.3);
+  border: 1px solid rgba(155, 126, 189, 0.5);
+  border-radius: 10rpx;
+  padding: 20rpx 25rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.suggestion-item:active {
+  opacity: 0.6;
+  transform: scale(0.98);
+}
+
+.suggestion-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #FFD700;
+  margin-right: 20rpx;
+}
+
+.suggestion-icon {
+  font-size: 32rpx;
+  color: #9B7EBD;
+}
+
+/* 提示 */
+.tips {
+  padding: 25rpx;
+  margin-bottom: 40rpx;
+}
+
+.tips-text {
+  font-size: 24rpx;
+  color: #9B7EBD;
+  display: block;
+  margin-bottom: 10rpx;
+  line-height: 1.6;
+}
+
+/* 按钮 */
+.btn-next {
+  width: 100%;
+  margin-top: 20rpx;
+}

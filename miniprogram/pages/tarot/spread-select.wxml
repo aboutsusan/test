@@ -1,0 +1,38 @@
+<!--pages/tarot/spread-select.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">🌟 选择牌阵</text>
+    <text class="subtitle">根据你的问题推荐以下牌阵</text>
+  </view>
+
+  <!-- 当前问题 -->
+  <view class="question-preview card" wx:if="{{question}}">
+    <text class="question-label">你的问题</text>
+    <text class="question-text">{{question}}</text>
+  </view>
+
+  <!-- 牌阵列表 -->
+  <view class="spread-list">
+    <view
+      class="spread-item card {{selectedSpread === key ? 'active' : ''}}"
+      wx:for="{{recommendedSpreads}}"
+      wx:key="key"
+      bindtap="selectSpread"
+      data-key="{{item.key}}"
+    >
+      <view class="spread-header">
+        <text class="spread-name">{{item.name}}</text>
+        <view class="spread-card-count">{{item.cardCount}}张</view>
+      </view>
+      <text class="spread-desc">{{item.description}}</text>
+      <view class="spread-positions" wx:if="{{item.positions}}">
+        <text class="position-tag" wx:for="{{item.positions}}" wx:key="*this" wx:for-item="pos">{{pos}}</text>
+      </view>
+      <view class="spread-check" wx:if="{{selectedSpread === item.key}}">✓</view>
+    </view>
+  </view>
+
+  <button class="btn-start btn-primary" bindtap="startDraw" disabled="{{!selectedSpread}}">
+    开始抽牌
+  </button>
+</view>

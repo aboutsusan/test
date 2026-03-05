@@ -1,0 +1,75 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 头部欢迎区域 -->
+  <view class="header">
+    <text class="greeting">✨ 清晨塔罗 ✨</text>
+    <text class="subtitle">{{greetingText}}</text>
+  </view>
+
+  <!-- 用户信息 -->
+  <view class="user-info card" wx:if="{{userInfo}}">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    <view class="user-detail">
+      <text class="username">{{userInfo.nickName}}</text>
+      <text class="birthday" wx:if="{{birthday}}">🎂 {{birthday}}</text>
+      <text class="birthday" wx:else bindtap="goToBirthday">设置生日</text>
+    </view>
+  </view>
+
+  <!-- 游客模式提示 -->
+  <view class="guest-tip card" wx:if="{{!isLoggedIn}}">
+    <text class="tip-text">🌟 游客模式 - 登录后可保存历史记录</text>
+    <button class="btn-login btn-primary" bindtap="handleLogin">微信登录</button>
+  </view>
+
+  <!-- 核心功能入口 -->
+  <view class="features">
+    <view class="feature-item card" bindtap="goToTarot">
+      <view class="feature-icon">🔮</view>
+      <view class="feature-info">
+        <text class="feature-name">塔罗占卜</text>
+        <text class="feature-desc">AI智能解牌，探索内心答案</text>
+      </view>
+      <view class="feature-arrow">›</view>
+    </view>
+
+    <view class="feature-item card" bindtap="goToDaily">
+      <view class="feature-icon">🌙</view>
+      <view class="feature-info">
+        <text class="feature-name">每日运势</text>
+        <text class="feature-desc">基于生日生成专属运势</text>
+      </view>
+      <view class="feature-arrow">›</view>
+    </view>
+
+    <view class="feature-item card" bindtap="goToManual">
+      <view class="feature-icon">👤</view>
+      <view class="feature-info">
+        <text class="feature-name">人工占卜</text>
+        <text class="feature-desc">专业塔罗师一对一服务</text>
+      </view>
+      <view class="feature-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 历史记录入口 -->
+  <view class="history-section card" bindtap="goToHistory">
+    <view class="history-header">
+      <text class="history-title">📜 历史记录</text>
+      <text class="history-desc">查看你的占卜和运势记录</text>
+    </view>
+    <view class="history-arrow">›</view>
+  </view>
+
+  <!-- 管理员入口 -->
+  <view class="admin-entry card" wx:if="{{isAdmin}}" bindtap="goToAdmin">
+    <text class="admin-text">🔧 管理后台</text>
+    <view class="admin-arrow">›</view>
+  </view>
+
+  <!-- 每日一句 -->
+  <view class="daily-quote card">
+    <text class="quote-icon">✨</text>
+    <text class="quote-text">{{dailyQuote}}</text>
+  </view>
+</view>

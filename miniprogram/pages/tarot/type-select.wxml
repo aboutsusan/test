@@ -1,0 +1,28 @@
+<!--pages/tarot/type-select.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">🔮 塔罗占卜</text>
+    <text class="subtitle">选择你想了解的问题类型</text>
+  </view>
+
+  <view class="type-list">
+    <view
+      class="type-item card {{selectedType === item.id ? 'active' : ''}}"
+      wx:for="{{questionTypes}}"
+      wx:key="id"
+      bindtap="selectType"
+      data-id="{{item.id}}"
+    >
+      <view class="type-icon">{{item.icon}}</view>
+      <view class="type-info">
+        <text class="type-name">{{item.name}}</text>
+        <text class="type-desc">{{item.desc || '探索这一领域的答案'}}</text>
+      </view>
+      <view class="type-check" wx:if="{{selectedType === item.id}}">✓</view>
+    </view>
+  </view>
+
+  <button class="btn-next btn-primary" bindtap="goNext" disabled="{{!selectedType}}">
+    下一步
+  </button>
+</view>

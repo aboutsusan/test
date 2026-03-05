@@ -1,0 +1,64 @@
+<!--pages/admin/dashboard.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">📈 数据统计</text>
+  </view>
+
+  <!-- 日期选择 -->
+  <view class="date-filter card">
+    <picker mode="date" value="{{startDate}}" end="{{today}}" bindchange="onStartDateChange">
+      <view class="date-picker">
+        <text class="date-label">开始日期</text>
+        <text class="date-value">{{startDate}}</text>
+      </view>
+    </picker>
+    <text class="date-separator">-</text>
+    <picker mode="date" value="{{endDate}}" end="{{today}}" bindchange="onEndDateChange">
+      <view class="date-picker">
+        <text class="date-label">结束日期</text>
+        <text class="date-value">{{endDate}}</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-section card" wx:if="{{statistics.length > 0}}">
+    <text class="section-title">页面访问统计</text>
+    <view class="chart-container">
+      <view class="chart-bar" wx:for="{{statistics}}" wx:key="_id">
+        <view class="bar-item">
+          <view class="bar" style="height: {{item.pv * 2}}rpx;"></view>
+          <text class="bar-label">{{item.pageName}}</text>
+          <text class="bar-value">PV: {{item.pv}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分模块统计 -->
+  <view class="module-stats card">
+    <text class="section-title">分模块使用统计</text>
+    <view class="module-item">
+      <text class="module-name">塔罗占卜</text>
+      <text class="module-count">{{moduleStats.tarotCount || 0}}</text>
+    </view>
+    <view class="module-item">
+      <text class="module-name">每日运势</text>
+      <text class="module-count">{{moduleStats.dailyCount || 0}}</text>
+    </view>
+    <view class="module-item">
+      <text class="module-name">人工咨询</text>
+      <text class="module-count">{{moduleStats.manualCount || 0}}</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-tip" wx:if="{{statistics.length === 0 && !loading}}">
+    <text class="empty-text">暂无数据</text>
+  </view>
+
+  <!-- 返回按钮 -->
+  <button class="btn-back btn-secondary" bindtap="goBack">
+    返回
+  </button>
+</view>

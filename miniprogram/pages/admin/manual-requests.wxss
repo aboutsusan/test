@@ -1,0 +1,136 @@
+/* pages/admin/manual-requests.wxss */
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding-top: 20rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  display: block;
+  color: #FFD700;
+}
+
+/* 状态筛选 */
+.filter-tabs {
+  display: flex;
+  background: rgba(107, 76, 154, 0.3);
+  border-radius: 15rpx;
+  padding: 8rpx;
+  margin-bottom: 30rpx;
+}
+
+.filter-tab {
+  flex: 1;
+  text-align: center;
+  padding: 15rpx 5rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+  font-size: 22rpx;
+  color: #9B7EBD;
+}
+
+.filter-tab.active {
+  background: rgba(255, 215, 0, 0.2);
+  color: #FFD700;
+  font-weight: bold;
+}
+
+/* 请求列表 */
+.requests-list {
+  margin-bottom: 30rpx;
+}
+
+.request-item {
+  padding: 25rpx;
+  margin-bottom: 20rpx;
+}
+
+.request-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.request-status {
+  font-size: 22rpx;
+  padding: 5rpx 15rpx;
+  border-radius: 10rpx;
+  font-weight: bold;
+}
+
+.status-pending {
+  background: rgba(255, 193, 7, 0.2);
+  color: #FFC107;
+}
+
+.status-processing {
+  background: rgba(33, 150, 243, 0.2);
+  color: #2196F3;
+}
+
+.status-completed {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4CAF50;
+}
+
+.request-date {
+  font-size: 22rpx;
+  color: #9B7EBD;
+}
+
+.request-question {
+  font-size: 28rpx;
+  color: #FFD700;
+  line-height: 1.5;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.request-info {
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  font-size: 24rpx;
+  color: #9B7EBD;
+  display: block;
+  margin-bottom: 8rpx;
+  line-height: 1.4;
+}
+
+.request-actions {
+  display: flex;
+  gap: 15rpx;
+}
+
+.btn-action {
+  flex: 1;
+  padding: 15rpx;
+  font-size: 24rpx;
+}
+
+/* 空状态 */
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #9B7EBD;
+  display: block;
+}
+
+/* 按钮 */
+.btn-back {
+  width: 100%;
+  margin-top: 20rpx;
+}

@@ -1,0 +1,129 @@
+<!--pages/history/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">📜 历史记录</text>
+    <text class="subtitle">查看您的使用记录</text>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tabs">
+    <view
+      class="tab-item {{activeTab === 'tarot' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="tarot"
+    >
+      <text class="tab-text">塔罗占卜</text>
+    </view>
+    <view
+      class="tab-item {{activeTab === 'daily' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="daily"
+    >
+      <text class="tab-text">每日运势</text>
+    </view>
+    <view
+      class="tab-item {{activeTab === 'manual' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="manual"
+    >
+      <text class="tab-text">人工咨询</text>
+    </view>
+  </view>
+
+  <!-- 塔罗占卜记录 -->
+  <view class="records-list" wx:if="{{activeTab === 'tarot'}}">
+    <view class="empty-tip" wx:if="{{tarotRecords.length === 0 && !loading}}">
+      <text class="empty-icon">🔮</text>
+      <text class="empty-text">暂无占卜记录</text>
+    </view>
+
+    <view
+      class="record-item card"
+      wx:for="{{tarotRecords}}"
+      wx:key="_id"
+      bindtap="viewTarotDetail"
+      data-record="{{item}}"
+    >
+      <view class="record-header">
+        <text class="record-type">{{item.type}}占卜</text>
+        <text class="record-date">{{item.createTime}}</text>
+      </view>
+      <text class="record-question">{{item.question}}</text>
+      <view class="record-cards">
+        <view class="mini-card" wx:for="{{item.cards}}" wx:for-item="card" wx:key="id" wx:for-index="cardIndex">
+          <text class="mini-card-name">{{card.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每日运势记录 -->
+  <view class="records-list" wx:if="{{activeTab === 'daily'}}">
+    <view class="empty-tip" wx:if="{{dailyRecords.length === 0 && !loading}}">
+      <text class="empty-icon">🌙</text>
+      <text class="empty-text">暂无运势记录</text>
+    </view>
+
+    <view
+      class="record-item card"
+      wx:for="{{dailyRecords}}"
+      wx:key="_id"
+      bindtap="viewDailyDetail"
+      data-record="{{item}}"
+    >
+      <view class="record-header">
+        <text class="record-type">每日运势</text>
+        <text class="record-date">{{item.date}}</text>
+      </view>
+      <view class="fortune-summary">
+        <view class="fortune-star">
+          <text class="star-label">事业</text>
+          <view class="stars">
+            <text class="star {{item.career >= index ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">★</text>
+          </view>
+        </view>
+        <view class="fortune-star">
+          <text class="star-label">财运</text>
+          <view class="stars">
+            <text class="star {{item.wealth >= index ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">★</text>
+          </view>
+        </view>
+      </view>
+      <text class="quote-preview">{{item.quote}}</text>
+    </view>
+  </view>
+
+  <!-- 人工咨询记录 -->
+  <view class="records-list" wx:if="{{activeTab === 'manual'}}">
+    <view class="empty-tip" wx:if="{{manualRecords.length === 0 && !loading}}">
+      <text class="empty-icon">👤</text>
+      <text class="empty-text">暂无咨询记录</text>
+    </view>
+
+    <view
+      class="record-item card"
+      wx:for="{{manualRecords}}"
+      wx:key="_id"
+    >
+      <view class="record-header">
+        <text class="record-type">人工咨询</text>
+        <text class="record-status status-{{item.status}}">{{statusMap[item.status]}}</text>
+      </view>
+      <text class="record-date">{{item.createTime}}</text>
+      <text class="record-question">{{item.question}}</text>
+      <view class="record-meta" wx:if="{{item.preferredDate}}">
+        <text class="meta-item">📅 {{item.preferredDate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-tip" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 返回首页 -->
+  <button class="btn-home btn-primary" bindtap="goHome" wx:if="{{!loading}}">
+    返回首页
+  </button>
+</view>

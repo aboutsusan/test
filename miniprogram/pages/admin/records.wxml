@@ -1,0 +1,59 @@
+<!--pages/admin/records.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">🔮 占卜记录</text>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-bar card">
+    <input
+      class="search-input"
+      placeholder="搜索问题内容..."
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+      bindconfirm="onSearch"
+    />
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="records-list">
+    <view class="record-item card" wx:for="{{records}}" wx:key="_id">
+      <view class="record-header">
+        <text class="record-type">{{item.type}}</text>
+        <text class="record-date">{{item.createTime}}</text>
+      </view>
+      <text class="record-question">{{item.question}}</text>
+      <view class="record-cards">
+        <text class="card-tag" wx:for="{{item.cards}}" wx:for-item="card" wx:key="id">
+          {{card.name}}
+        </text>
+      </view>
+      <view class="record-actions">
+        <button class="btn-view btn-secondary" bindtap="viewDetail" data-record="{{item}}">
+          查看详情
+        </button>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore && !loading}}">
+      <text bindtap="loadMore">加载更多</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-tip" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-tip" wx:if="{{records.length === 0 && !loading}}">
+      <text class="empty-text">暂无记录</text>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <button class="btn-back btn-secondary" bindtap="goBack">
+    返回
+  </button>
+</view>

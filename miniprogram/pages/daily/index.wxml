@@ -1,0 +1,100 @@
+<!--pages/daily/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">🌙 每日运势</text>
+    <text class="subtitle">{{today}} · {{constellation}}</text>
+  </view>
+
+  <!-- 未生成状态 -->
+  <view class="not-generated card" wx:if="{{!fortune}}">
+    <view class="fortune-icon">✨</view>
+    <text class="fortune-title">今日运势预测</text>
+    <text class="fortune-desc">基于您的生日生成的专属运势</text>
+    <button class="btn-predict btn-primary" bindtap="generateFortune">
+      开始预测
+    </button>
+  </view>
+
+  <!-- 运势结果 -->
+  <view class="fortune-result" wx:if="{{fortune && !loading}}">
+    <!-- 整体运势 -->
+    <view class="overall-section card">
+      <text class="section-title">📊 整体运势</text>
+      <view class="fortune-overview">
+        <view class="overview-item">
+          <text class="overview-label">事业</text>
+          <view class="stars">
+            <text class="star {{fortune.career >= index ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">★</text>
+          </view>
+        </view>
+        <view class="overview-item">
+          <text class="overview-label">财运</text>
+          <view class="stars">
+            <text class="star {{fortune.wealth >= index ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">★</text>
+          </view>
+        </view>
+        <view class="overview-item">
+          <text class="overview-label">人际</text>
+          <view class="stars">
+            <text class="star {{fortune.relationship >= index ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">★</text>
+          </view>
+        </view>
+        <view class="overview-item">
+          <text class="overview-label">健康</text>
+          <view class="stars">
+            <text class="star {{fortune.health >= index ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">★</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 幸运信息 -->
+    <view class="lucky-section card">
+      <text class="section-title">🍀 幸运信息</text>
+      <view class="lucky-items">
+        <view class="lucky-item">
+          <text class="lucky-label">幸运颜色</text>
+          <view class="lucky-color" style="background-color: {{fortune.luckyColor}}"></view>
+          <text class="lucky-value">{{fortune.luckyColorName}}</text>
+        </view>
+        <view class="lucky-item">
+          <text class="lucky-label">幸运数字</text>
+          <text class="lucky-value lucky-number">{{fortune.luckyNumber}}</text>
+        </view>
+        <view class="lucky-item">
+          <text class="lucky-label">幸运方位</text>
+          <text class="lucky-value">{{fortune.luckyDirection}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 每日寄语 -->
+    <view class="quote-section card">
+      <text class="section-title">💫 每日寄语</text>
+      <text class="quote-text">{{fortune.quote}}</text>
+    </view>
+
+    <!-- 建议 -->
+    <view class="advice-section card" wx:if="{{fortune.advice}}">
+      <text class="section-title">💡 今日建议</text>
+      <text class="advice-text">{{fortune.advice}}</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-section card" wx:if="{{loading}}">
+    <view class="loading">
+      <text>✨ 正在为您生成专属运势...</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions" wx:if="{{fortune && !loading}}">
+    <button class="btn-save btn-secondary" bindtap="saveFortune" disabled="{{saved}}">
+      {{saved ? '已保存' : '保存记录'}}
+    </button>
+    <button class="btn-home btn-primary" bindtap="goHome">
+      返回首页
+    </button>
+  </view>
+</view>

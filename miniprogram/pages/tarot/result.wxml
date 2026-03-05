@@ -1,0 +1,58 @@
+<!--pages/tarot/result.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">🔮 占卜结果</text>
+    <text class="subtitle">{{spreadName}}</text>
+  </view>
+
+  <!-- 问题 -->
+  <view class="question-section card" wx:if="{{question}}">
+    <text class="section-label">你的问题</text>
+    <text class="question-text">{{question}}</text>
+  </view>
+
+  <!-- 卡牌展示 -->
+  <view class="cards-section card">
+    <text class="section-label">抽到的牌</text>
+    <scroll-view class="cards-scroll" scroll-x="true">
+      <view class="card-display-item" wx:for="{{cards}}" wx:key="id">
+        <view class="card-image card-back">
+          <text class="card-name">{{item.name}}</text>
+          <view class="card-orientation {{item.orientation}}">
+            <text>{{item.orientation === 'upright' ? '正位' : '逆位'}}</text>
+          </view>
+        </view>
+        <view class="card-position">{{item.position}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- AI解读 -->
+  <view class="interpretation-section card" wx:if="{{interpretation}}">
+    <text class="section-label">✨ AI解读</text>
+    <view class="interpretation-content">
+      <text class="interpretation-text">{{displayInterpretation}}</text>
+      <view class="typing-cursor" wx:if="{{isTyping}}">|</view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-section card" wx:if="{{loading}}">
+    <view class="loading">
+      <text>✨ AI正在解牌中...</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="btn-save btn-secondary" bindtap="saveRecord" disabled="{{!interpretation || saved}}">
+      {{saved ? '已保存' : '保存记录'}}
+    </button>
+    <button class="btn-home btn-primary" bindtap="goHome">
+      返回首页
+    </button>
+    <button class="btn-new btn-secondary" bindtap="newReading">
+      新的占卜
+    </button>
+  </view>
+</view>

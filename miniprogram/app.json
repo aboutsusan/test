@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tarot/type-select",
+    "pages/tarot/question-input",
+    "pages/tarot/spread-select",
+    "pages/tarot/card-draw",
+    "pages/tarot/result",
+    "pages/daily/index",
+    "pages/manual/index",
+    "pages/history/index",
+    "pages/admin/index",
+    "pages/admin/dashboard",
+    "pages/admin/records",
+    "pages/admin/manual-requests",
+    "pages/birthday/index"
+  ],
+
+  "window": {
+    "backgroundColor": "#1a0a2e",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1a0a2e",
+    "navigationBarTitleText": "清晨塔罗",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "cloud": true
+}

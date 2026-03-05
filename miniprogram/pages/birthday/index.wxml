@@ -1,0 +1,40 @@
+<!--pages/birthday/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">🎂 设置生日</text>
+    <text class="subtitle">生日将用于生成专属运势预测</text>
+  </view>
+
+  <view class="content">
+    <view class="card form-card">
+      <view class="form-item">
+        <text class="label">选择生日</text>
+        <picker mode="date" value="{{birthday}}" end="{{today}}" bindchange="onBirthdayChange">
+          <view class="picker-value">
+            {{birthday || '请选择生日'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item" wx:if="{{birthday}}">
+        <text class="label">星座</text>
+        <view class="constellation">{{constellation}}</view>
+      </view>
+    </view>
+
+    <view class="tips card">
+      <text class="tips-title">✨ 温馨提示</text>
+      <text class="tips-text">• 生日仅用于运势预测，不会泄露给第三方</text>
+      <text class="tips-text">• 设置后可在个人中心修改</text>
+      <text class="tips-text">• 准确的生日将提供更精准的运势分析</text>
+    </view>
+
+    <button class="btn-save btn-primary" bindtap="handleSave" disabled="{{!birthday}}">
+      保存生日
+    </button>
+
+    <button class="btn-skip btn-secondary" wx:if="{{canSkip}}" bindtap="handleSkip">
+      跳过（游客模式）
+    </button>
+  </view>
+</view>
